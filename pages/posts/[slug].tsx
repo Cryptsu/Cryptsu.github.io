@@ -112,7 +112,9 @@ export const getStaticProps: GetStaticProps<PostProps, Pick<PostFrontMatterType,
   // NOTE: It is assumed that all posts is sorted
   // by time.
   const allPosts = await getAllPosts();
-  const slugIndex = allPosts.findIndex(post => post.slug === params.slug);
+  const slugIndex = allPosts.findIndex(
+    post => post.slug === params.slug
+  );
   
   const {
     frontMatter,

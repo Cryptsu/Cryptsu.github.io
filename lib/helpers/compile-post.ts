@@ -89,7 +89,6 @@ export const compilePost
       ).code;
   }
 
-
   return {
     frontMatter,
     sourceContent: {
