@@ -36,14 +36,15 @@ function main() {
 
   chokidar
     .watch(WATCH_FOLDER, {
-      ignored: (path, stats) => !stats?.isFile() || !path.endsWith(".mdx"),
+      // ignored: (path, stats) => !stats?.isFile() || !path.endsWith(".mdx"),
       atomic: 100,                 // delete+add within 100ms becomes change
       awaitWriteFinish: {
-        stabilityThreshold: 2000,  // waits until size stop changing
+        stabilityThreshold: 150,   // waits until size stop changing
         pollInterval: 100,
       },
     })
     .on("change", async (_filename) => {
+      // console.info(`change - ${_filename}`)
       clients.forEach((ws) => {
         ws.send("refresh");
       });
