@@ -15,8 +15,7 @@ export const getPostSlugs
 {
   const postFileNames = await glob("*.mdx", {
     cwd: path.join(
-      process.cwd(), 
-      AppConfig.POSTS_DIR
+      process.cwd(), AppConfig.POSTS_DIR
     ),
     dot: false, // .xxxx.mdx files will not be published.
   })
@@ -35,9 +34,7 @@ export const getPostData
     }> => 
 {
   const postFullPath = path.join(
-    process.cwd(), 
-    AppConfig.POSTS_DIR, 
-    `${slug}.mdx`
+    process.cwd(), AppConfig.POSTS_DIR, `${slug}.mdx`
   );
 
   const rawContent = await fs.readFile(postFullPath, "utf-8");

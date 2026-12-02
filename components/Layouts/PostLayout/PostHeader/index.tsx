@@ -13,12 +13,16 @@ type PostHeaderProps = PropsWithChildren<{
 }>
 
 const PostHeader = ({children, frontMatter, ...otherProps}: PostHeaderProps) => {
+  /* I want to support Hot Reload via AutoRefresh component,
+   * but with header title typing, it's hard to keep track
+   * of the Y-coordinates, so I just disable typing instead. */
   return (
     <Style style={PostHeaderStyles} {...otherProps}>
       <PostTitle>
         <BlinkingText 
           text={frontMatter.title}
           blinkColor={theme.colors.secondary.value} 
+          disableTyping={process.env.NODE_ENV === "development"}
         />
       </PostTitle>
       <PostDescription description={frontMatter.description}/>

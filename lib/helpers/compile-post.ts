@@ -41,10 +41,12 @@ export const compilePost
             // Configure error handling
             strict: (errorCode: string, errorMsg: string) => {
               // Ignore this error
-              if (errorCode == 'newLineInDisplayMode') {
+              if (errorCode == 'newLineInDisplayMode')
                 return;
-              }
-              console.log(`LaTeX-incompatible input and strict mode is set to be an optional function: ${errorMsg} [${errorCode}]`)
+
+              console.error(
+                `LaTeX-incompatible input and strict mode is set to be an optional function: ${errorMsg} [${errorCode}]`
+              );
             }
           }
         ],
@@ -74,15 +76,20 @@ export const compilePost
   //
   // But it creates 3x build time...
   //
-  const compiledSourceContent
-    = minify(
-        sourceContent.compiledSource, {
+  
+  let compiledSourceContent = sourceContent.compiledSource;
+
+  if (process.env.NODE_ENV === "production") {
+    compiledSourceContent
+      = minify(
+        compiledSourceContent, {
           toplevel: true,
           parse: {
             bare_returns: true,
           }
         }
       ).code;
+  }
 
   return {
     frontMatter,
@@ -91,9 +98,4 @@ export const compilePost
       compiledSource: compiledSourceContent
     }
   }
-
-  // return {
-  //   frontMatter,
-  //   sourceContent
-  // }
 }

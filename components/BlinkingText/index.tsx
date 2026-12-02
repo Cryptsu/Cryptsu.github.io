@@ -8,9 +8,21 @@ import type { CSS } from "@stitches/react";
 type BlinkingTextProps = PropsWithChildren<{
   text: string,
   blinkColor?: string,
+  disableTyping?: boolean,
 }>
 
-const BlinkingText = ({children, text, blinkColor, ...otherProps}: BlinkingTextProps) => {
+const BlinkingText = ({children, text, blinkColor, disableTyping = false, ...otherProps}: BlinkingTextProps) => {
+  if (disableTyping) {
+    return (
+      <Style style={BlinkingTextStyles} {...otherProps}>
+        {text}
+        <Style style={BlinkingCharStyles} css={{color: blinkColor}} elementName={HtmlConst.SPAN}>
+          {TxtConst.TXT_BLINK_CHAR}
+        </Style>
+      </Style>
+    )
+  }
+
   const [ currentText, setCurrentText ] = useState<string>("");
   const [ currentIndex, setCurrentIndex ] = useState<number>(0);
   const [ updateFlipFlop, setUpdateFlipFlop ] = useState<boolean>(false);
