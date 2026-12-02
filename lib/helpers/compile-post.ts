@@ -41,10 +41,12 @@ export const compilePost
             // Configure error handling
             strict: (errorCode: string, errorMsg: string) => {
               // Ignore this error
-              if (errorCode == 'newLineInDisplayMode') {
+              if (errorCode == 'newLineInDisplayMode')
                 return;
-              }
-              console.log(`LaTeX-incompatible input and strict mode is set to be an optional function: ${errorMsg} [${errorCode}]`)
+
+              console.error(
+                `LaTeX-incompatible input and strict mode is set to be an optional function: ${errorMsg} [${errorCode}]`
+              );
             }
           }
         ],
