@@ -14,36 +14,41 @@
  * file after a save.
 */
 
+import { AppConfig } from "@/lib/config";
 import chokidar from "chokidar";
 import { WebSocketServer } from "ws";
 
-const WATCH_FOLDER = "posts";
+const WATCH_FOLDER = AppConfig.POSTS_DIR;
 const WATCHER_PORT = Number(process.env.WATCHER_PORT ?? 3201);
 
-const wss = new WebSocketServer({
-  port: WATCHER_PORT,
-});
-
-const clients = new Set<any>();
-
-wss.on("connection", (ws) => {
-  clients.add(ws);
-  ws.on("error", console.error);
-  ws.on("close", () => clients.delete(ws));
-});
-
-chokidar
-  .watch(WATCH_FOLDER, {
-    atomic: 100,                 // delete+add within 100ms becomes change
-    awaitWriteFinish: {
-      stabilityThreshold: 2000,  // waits until size stop changing
-      pollInterval: 100,
-    },
-  })
-  .on("change", (_path) => {
-    console.info(`watcher: change - ${_path}`)
-    clients.forEach((ws) => {
-      ws.send("refresh");
-    });
+function main() {
+  const wss = new WebSocketServer({
+    port: WATCHER_PORT,
   });
+
+  const clients = new Set<any>();
+
+  wss.on("connection", (ws) => {
+    clients.add(ws);
+    ws.on("error", console.error);
+    ws.on("close", () => clients.delete(ws));
+  });
+
+  chokidar
+    .watch(WATCH_FOLDER, {
+      ignored: (path, stats) => !stats?.isFile() || !path.endsWith(".mdx"),
+      atomic: 100,                 // delete+add within 100ms becomes change
+      awaitWriteFinish: {
+        stabilityThreshold: 2000,  // waits until size stop changing
+        pollInterval: 100,
+      },
+    })
+    .on("change", async (_filename) => {
+      clients.forEach((ws) => {
+        ws.send("refresh");
+      });
+    });
+}
+
+main();
 
