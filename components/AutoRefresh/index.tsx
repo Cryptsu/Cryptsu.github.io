@@ -1,7 +1,7 @@
 "use client";
 /* Many thanks to https://www.steveruiz.me/posts/nextjs-refresh-content */
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "next/router";
 import { useEffect } from "react";
 
 let AutoRefresh = ({ children }: { children: any }) => children;
@@ -24,7 +24,7 @@ if (process.env.NODE_ENV === "development") {
 
       ws.onmessage = (event) => {
         if (event.data === "refresh") {
-          router.refresh();
+          router.replace(router.asPath, undefined, { scroll: false });
         }
       };
       return () => {
