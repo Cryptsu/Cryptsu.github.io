@@ -7,6 +7,7 @@ import { articleJsonLd } from "@/lib/config/seo.config"
 
 import { compilePost } from "@/lib/helpers/compile-post";
 import { getAllPosts, getPostSlugs } from "@/lib/helpers/process-posts";
+import AutoRefresh from "@/components/AutoRefresh";
 import PostLayout from "@/components/Layouts/PostLayout";
 import { AppConfig } from "@/lib/config";
 
@@ -51,7 +52,7 @@ const Post = ({frontMatter, sourceContent, prevPost, nextPost}: InferGetStaticPr
   }
 
   return (
-    <>
+    <AutoRefresh>
       {generateNextSeo({
         title: frontMatter.title,
         description: frontMatter.description || AppConfig.DESCRIPTIONS.AUTHOR,
@@ -94,7 +95,7 @@ const Post = ({frontMatter, sourceContent, prevPost, nextPost}: InferGetStaticPr
         prevPost={prevPost}
         nextPost={nextPost}
       />
-    </>
+    </AutoRefresh>
   )
 }
 
